@@ -278,7 +278,6 @@ function floorDone(){return LOBBY||(!PEND.length&&!RATS.some(r=>r.hp>0))}
 function free(x,y){if(ARENA&&ARENA.k==='rat')return raFree(x,y);if(ARENA&&ARENA.las.some(l=>Math.abs(x-l.x)<25&&y>l.y-8&&y<l.y+8))return false;if(ARENA&&ARENA.rob.hp>0){const R=ARENA.rob,inR=(px,py)=>Math.abs(px-R.x)<54&&py>R.y-18&&py<R.y+6;if(inR(x,y)&&!inR(cat.x,cat.y))return false}return!deepAt(x-13,y-10)&&!deepAt(x+13,y-10)&&!deepAt(x-13,y)&&!deepAt(x+13,y)&&!deepAt(x,y)&&!solidAt(x-13,y-10)&&!solidAt(x+13,y-10)&&!solidAt(x-13,y)&&!solidAt(x+13,y)&&!solidAt(x,y-10)&&!solidAt(x,y)}
 function fit(){const r=devicePixelRatio||1,w=Math.round(innerWidth*r),h=Math.round(innerHeight*r),k=Math.max(1,Math.round(h/360));VW=Math.ceil(w/k);VH=Math.ceil(h/k);cv.width=VW;cv.height=VH;dark.width=VW;dark.height=VH;cv.style.width=(VW*k/r)+'px';cv.style.height=(VH*k/r)+'px'}
 addEventListener('keydown',e=>{if(e.code==='KeyF'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}});
-cv.addEventListener('dblclick',()=>{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
 addEventListener('resize',fit);fit();
 
 // ---- tir : boule de vomi ----
