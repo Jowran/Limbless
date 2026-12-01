@@ -34,6 +34,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          NOTES="$(git log -1 --format=%b)"
+          NOTES="$(git log -1 --format=%b | grep -v -e '^Co-Authored-By:' -e '^Claude-Session:')"
           gh release create "v$V" --target "$GITHUB_SHA" dist/app.asar "dist/Limbless-$V-win64.zip" \
             --title "Limbless $V" --notes "${NOTES:-Limbless $V}"
