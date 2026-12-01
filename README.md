@@ -16,6 +16,6 @@ Au lancement, le jeu regarde la dernière Release de ce dépôt. Si une version 
 bash tools/release.sh 1.0.1 "Ce qui change"
 ```
 
-Le script pousse un tag `v1.0.1` ; l'Action GitHub « Release » construit l'exe et publie la Release avec `app.asar` et le zip.
+Le script change la version dans `app/package.json` et pousse sur main ; l'Action GitHub « Release » construit l'exe et publie la Release avec `app.asar` et le zip.
 
 `app/index.html` est le jeu (copie de `Limbless.html`).
