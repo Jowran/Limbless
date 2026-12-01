@@ -1,0 +1,32 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Version du tag dans app/package.json
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          node -e "const f='app/package.json',p=require('./'+f);p.version='$V';require('fs').writeFileSync(f,JSON.stringify(p,null,2)+'\n')"
+          echo "V=$V" >> "$GITHUB_ENV"
+      - name: Construire l'exe Windows et app.asar
+        run: |
+          npx @electron/packager app Limbless --platform=win32 --arch=x64 --out=dist --overwrite
+          npx @electron/asar pack app dist/app.asar
+          cd dist && zip -qr "Limbless-$V-win64.zip" Limbless-win32-x64
+      - name: Publier la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")"
+          gh release create "$GITHUB_REF_NAME" dist/app.asar "dist/Limbless-$V-win64.zip" \
+            --title "Limbless $V" --notes "${NOTES:-Limbless $V}"
