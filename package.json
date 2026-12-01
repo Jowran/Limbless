@@ -1,0 +1,14 @@
+{
+  "name": "limbless-build",
+  "private": true,
+  "scripts": {
+    "start": "electron app",
+    "pack": "electron-packager app Limbless --platform=win32 --arch=x64 --out=dist --overwrite",
+    "release": "bash tools/release.sh"
+  },
+  "devDependencies": {
+    "@electron/asar": "^3.2.17",
+    "@electron/packager": "^18.3.6",
+    "electron": "33.4.11"
+  }
+}
